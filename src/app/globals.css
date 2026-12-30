@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-h: 4.75rem;
+  --focus-ring: rgba(10, 132, 255, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #0f4ed8;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+  border-radius: 6px;
+}
+
+section[id],
+div[id="work"] {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+/* Subtle dot grid used behind hero / CTA visuals only */
+.dot-grid {
+  background-image: radial-gradient(rgba(10, 34, 66, 0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.text-outline-navy {
+  -webkit-text-stroke: 1.5px rgba(15, 78, 216, 0.28);
+  color: transparent;
+}
+
+/* Services carousel: slim, on-brand horizontal scrollbar (track + touch scrollable) */
+.carousel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 166, 201, 0.55) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.carousel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.carousel-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(132, 166, 201, 0.5);
+}
+.carousel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 125, 176, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Abstract visual for the real estate web platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEF3FF"/><stop offset=".6" stop-color="#E6F3FD"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F4ED8"/><stop offset="1" stop-color="#14BFE3"/></linearGradient>
+    <linearGradient id="sky2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07182F"/><stop offset="1" stop-color="#0A84FF"/></linearGradient>
+    <linearGradient id="sky3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#205EFF"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1400" cy="140" r="280" fill="#0A84FF" opacity=".14" filter="url(#soft)"/>
+  <circle cx="150" cy="900" r="240" fill="#06B6D4" opacity=".12" filter="url(#soft)"/>
+  <!-- search bar -->
+  <rect x="230" y="120" width="1140" height="96" rx="48" fill="#FFFFFF"/>
+  <circle cx="310" cy="168" r="16" fill="none" stroke="#0F4ED8" stroke-width="7"/>
+  <path d="M322 180 L356 214" stroke="#0F4ED8" stroke-width="9" stroke-linecap="round"/>
+  <rect x="390" y="154" width="300" height="20" rx="10" fill="#0A2242" opacity=".65"/>
+  <rect x="390" y="184" width="190" height="13" rx="7" fill="#B9CCDE"/>
+  <rect x="1090" y="142" width="230" height="52" rx="26" fill="url(#sky1)"/>
+  <!-- property cards -->
+  <g>
+    <rect x="170" y="280" width="400" height="520" rx="32" fill="#FFFFFF"/>
+    <rect x="170" y="280" width="400" height="300" rx="32" fill="url(#sky1)"/>
+    <rect x="170" y="520" width="400" height="60" fill="url(#sky1)"/>
+    <path d="M230 540 L330 410 L430 540 Z" fill="#FFFFFF" opacity=".9"/>
+    <rect x="310" y="485" width="42" height="55" fill="#0A2242"/>
+    <circle cx="520" cy="330" r="30" fill="#FFFFFF" opacity=".85"/>
+    <path d="M520 352c-16-20-30-34-30-50a30 30 0 1 1 60 0c0 16-14 30-30 50z" fill="#06B6D4" transform="translate(0 -8)"/>
+    <circle cx="520" cy="300" r="10" fill="#FFFFFF"/>
+    <rect x="205" y="620" width="220" height="20" rx="10" fill="#0A2242" opacity=".75"/>
+    <rect x="205" y="654" width="150" height="14" rx="7" fill="#B9CCDE"/>
+    <rect x="205" y="700" width="110" height="34" rx="17" fill="#EEF3FF"/>
+  </g>
+  <g>
+    <rect x="610" y="280" width="400" height="520" rx="32" fill="#FFFFFF"/>
+    <rect x="610" y="280" width="400" height="300" rx="32" fill="url(#sky2)"/>
+    <rect x="610" y="520" width="400" height="60" fill="url(#sky2)"/>
+    <rect x="700" y="400" width="70" height="140" fill="#FFFFFF" opacity=".9"/>
+    <rect x="790" y="360" width="70" height="180" fill="#FFFFFF" opacity=".65"/>
+    <rect x="880" y="430" width="60" height="110" fill="#FFFFFF" opacity=".8"/>
+    <rect x="645" y="620" width="220" height="20" rx="10" fill="#0A2242" opacity=".75"/>
+    <rect x="645" y="654" width="150" height="14" rx="7" fill="#B9CCDE"/>
+    <rect x="645" y="700" width="110" height="34" rx="17" fill="#E6F9FE"/>
+  </g>
+  <g>
+    <rect x="1050" y="280" width="380" height="520" rx="32" fill="#FFFFFF"/>
+    <rect x="1050" y="280" width="380" height="300" rx="32" fill="url(#sky3)"/>
+    <rect x="1050" y="520" width="380" height="60" fill="url(#sky3)"/>
+    <path d="M1110 540 L1240 390 L1370 540 Z" fill="#FFFFFF" opacity=".9"/>
+    <rect x="1220" y="478" width="40" height="62" fill="#07182F"/>
+    <rect x="1085" y="620" width="210" height="20" rx="10" fill="#0A2242" opacity=".75"/>
+    <rect x="1085" y="654" width="140" height="14" rx="7" fill="#B9CCDE"/>
+    <rect x="1085" y="700" width="110" height="34" rx="17" fill="#EEF3FF"/>
+  </g>
+  <!-- filter pill -->
+  <rect x="560" y="840" width="480" height="64" rx="32" fill="#07182F"/>
+  <circle cx="615" cy="872" r="13" fill="#06B6D4"/>
+  <rect x="650" y="862" width="170" height="18" rx="9" fill="#FFFFFF" opacity=".85"/>
+  <rect x="845" y="862" width="170" height="18" rx="9" fill="#FFFFFF" opacity=".35"/>
+</svg>

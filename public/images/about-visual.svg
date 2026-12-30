@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-label="Abstract visual of Devronic software design and engineering">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A2242"/><stop offset=".55" stop-color="#0F4ED8"/><stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3FF"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <circle cx="1390" cy="180" r="330" fill="#06B6D4" opacity=".28" filter="url(#soft)"/>
+  <circle cx="170" cy="1050" r="300" fill="#0A84FF" opacity=".22" filter="url(#soft)"/>
+  <g stroke="#FFFFFF" stroke-opacity=".08">
+    <path d="M266 0v1200M533 0v1200M800 0v1200M1066 0v1200M1333 0v1200"/>
+    <path d="M0 300h1600M0 600h1600M0 900h1600"/>
+  </g>
+  <!-- D sculpture echo -->
+  <g transform="translate(1180 640)">
+    <path d="M-120 -210h34c74 0 128 54 128 128S-22 46 -86 46h-34V-210zm34 44v122c40 0 70-30 70-68s-30-68-70-68z" fill="#FFFFFF" opacity=".16"/>
+    <path d="M-120 -210h34c74 0 128 54 128 128S-22 46 -86 46h-34V-210zm34 44v122c40 0 70-30 70-68s-30-68-70-68z" fill="none" stroke="#4DD8F0" stroke-width="3" opacity=".7"/>
+  </g>
+  <!-- browser panel -->
+  <rect x="150" y="150" width="980" height="800" rx="40" fill="url(#panel)"/>
+  <rect x="150" y="150" width="980" height="84" rx="40" fill="#07182F"/>
+  <rect x="150" y="192" width="980" height="42" fill="#07182F"/>
+  <circle cx="215" cy="192" r="13" fill="#FF6B6B"/><circle cx="258" cy="192" r="13" fill="#FFC94D"/><circle cx="301" cy="192" r="13" fill="#2BD9A9"/>
+  <rect x="350" y="178" width="320" height="28" rx="14" fill="#FFFFFF" opacity=".2"/>
+  <!-- design canvas -->
+  <rect x="195" y="275" width="560" height="430" rx="28" fill="#F2F6FC"/>
+  <rect x="235" y="315" width="240" height="22" rx="11" fill="#0A2242"/>
+  <rect x="235" y="350" width="330" height="16" rx="8" fill="#9DB8D2"/>
+  <rect x="235" y="380" width="280" height="16" rx="8" fill="#B9CCDE"/>
+  <rect x="235" y="430" width="150" height="52" rx="26" fill="url(#bg)"/>
+  <rect x="400" y="430" width="150" height="52" rx="26" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="3"/>
+  <rect x="235" y="520" width="480" height="140" rx="20" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="3"/>
+  <path d="M265 625 L380 555 L490 590 L590 520 L690 555" fill="none" stroke="#0A84FF" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="590" cy="520" r="12" fill="#06B6D4"/>
+  <!-- code panel -->
+  <rect x="790" y="275" width="300" height="430" rx="28" fill="#07182F"/>
+  <g>
+    <rect x="825" y="315" width="120" height="15" rx="8" fill="#66B8FF"/>
+    <rect x="825" y="352" width="200" height="13" rx="7" fill="#FFFFFF" opacity=".45"/>
+    <rect x="855" y="380" width="170" height="13" rx="7" fill="#4DD8F0" opacity=".85"/>
+    <rect x="825" y="408" width="210" height="13" rx="7" fill="#FFFFFF" opacity=".3"/>
+    <rect x="855" y="436" width="150" height="13" rx="7" fill="#0A84FF"/>
+    <rect x="825" y="464" width="190" height="13" rx="7" fill="#FFFFFF" opacity=".4"/>
+    <rect x="825" y="510" width="230" height="120" rx="18" fill="#FFFFFF" opacity=".07"/>
+    <rect x="850" y="535" width="140" height="14" rx="7" fill="#14BFE3"/>
+    <rect x="850" y="562" width="180" height="12" rx="6" fill="#FFFFFF" opacity=".35"/>
+    <rect x="850" y="586" width="120" height="12" rx="6" fill="#FFFFFF" opacity=".22"/>
+  </g>
+  <!-- lower strip -->
+  <rect x="195" y="740" width="895" height="165" rx="28" fill="#0A2242"/>
+  <circle cx="270" cy="822" r="34" fill="none" stroke="#06B6D4" stroke-width="10"/>
+  <rect x="330" y="790" width="260" height="18" rx="9" fill="#FFFFFF" opacity=".85"/>
+  <rect x="330" y="822" width="180" height="13" rx="7" fill="#FFFFFF" opacity=".4"/>
+  <rect x="830" y="790" width="220" height="64" rx="32" fill="#FFFFFF"/>
+  <rect x="860" y="812" width="120" height="18" rx="9" fill="#0F4ED8"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Abstract visual for the restaurant management SaaS platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07182F"/><stop offset=".55" stop-color="#0A2242"/><stop offset="1" stop-color="#0F4ED8"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF3FF"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1330" cy="150" r="300" fill="#0A84FF" opacity=".28" filter="url(#soft)"/>
+  <circle cx="180" cy="880" r="260" fill="#06B6D4" opacity=".18" filter="url(#soft)"/>
+  <g stroke="#FFFFFF" stroke-opacity=".07">
+    <path d="M200 0v1000M500 0v1000M800 0v1000M1100 0v1000M1400 0v1000"/>
+    <path d="M0 250h1600M0 500h1600M0 750h1600"/>
+  </g>
+  <!-- main dashboard -->
+  <rect x="230" y="150" width="1000" height="660" rx="36" fill="url(#card)"/>
+  <rect x="230" y="150" width="1000" height="92" rx="36" fill="#0A2242"/>
+  <rect x="230" y="196" width="1000" height="46" fill="#0A2242"/>
+  <circle cx="300" cy="196" r="14" fill="#FF6B6B"/><circle cx="350" cy="196" r="14" fill="#FFC94D"/><circle cx="400" cy="196" r="14" fill="#2BD9A9"/>
+  <rect x="470" y="182" width="300" height="28" rx="14" fill="#FFFFFF" opacity=".22"/>
+  <rect x="1040" y="182" width="130" height="28" rx="14" fill="url(#cyan)"/>
+  <!-- sidebar -->
+  <rect x="270" y="285" width="230" height="490" rx="24" fill="#F2F6FC"/>
+  <rect x="300" y="315" width="140" height="20" rx="10" fill="#0F4ED8"/>
+  <g fill="#B9CCDE">
+    <rect x="300" y="375" width="170" height="16" rx="8"/><rect x="300" y="420" width="150" height="16" rx="8"/>
+    <rect x="300" y="465" width="165" height="16" rx="8"/><rect x="300" y="510" width="140" height="16" rx="8"/>
+    <rect x="300" y="555" width="160" height="16" rx="8"/>
+  </g>
+  <rect x="300" y="640" width="170" height="90" rx="18" fill="url(#cyan)" opacity=".9"/>
+  <!-- stat cards -->
+  <g>
+    <rect x="540" y="285" width="200" height="130" rx="22" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="3"/>
+    <rect x="568" y="312" width="96" height="16" rx="8" fill="#9DB8D2"/>
+    <circle cx="592" cy="372" r="22" fill="none" stroke="#0F4ED8" stroke-width="10"/>
+    <rect x="760" y="285" width="200" height="130" rx="22" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="3"/>
+    <rect x="788" y="312" width="96" height="16" rx="8" fill="#9DB8D2"/>
+    <path d="M792 392h52v-34h28v34h52v-52h28v52" fill="none" stroke="#06B6D4" stroke-width="9" stroke-linecap="round"/>
+    <rect x="980" y="285" width="200" height="130" rx="22" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="3"/>
+    <rect x="1008" y="312" width="96" height="16" rx="8" fill="#9DB8D2"/>
+    <circle cx="1054" cy="372" r="24" fill="#0A84FF" opacity=".25"/>
+    <circle cx="1054" cy="372" r="12" fill="#0A84FF"/>
+    <rect x="1096" y="360" width="64" height="14" rx="7" fill="#0A2242" opacity=".5"/>
+  </g>
+  <!-- chart -->
+  <rect x="540" y="450" width="640" height="325" rx="22" fill="#FFFFFF" stroke="#E2ECF7" stroke-width="3"/>
+  <path d="M585 720 C700 640 770 680 880 590 C960 525 1040 560 1135 480 L1135 720 L585 720 Z" fill="url(#cyan)" opacity=".22"/>
+  <path d="M585 720 C700 640 770 680 880 590 C960 525 1040 560 1135 480" fill="none" stroke="#0A84FF" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="880" cy="590" r="13" fill="#FFFFFF" stroke="#0A84FF" stroke-width="7"/>
+  <circle cx="1135" cy="480" r="13" fill="#06B6D4"/>
+  <!-- floating order card -->
+  <g filter="url(#soft)"><rect x="1020" y="640" width="300" height="150" rx="26" fill="#07182F" opacity=".35"/></g>
+  <rect x="1000" y="612" width="300" height="150" rx="26" fill="#FFFFFF"/>
+  <circle cx="1050" cy="662" r="18" fill="url(#cyan)"/>
+  <rect x="1088" y="650" width="150" height="16" rx="8" fill="#0A2242" opacity=".7"/>
+  <rect x="1088" y="678" width="110" height="13" rx="7" fill="#B9CCDE"/>
+  <rect x="1032" y="712" width="236" height="26" rx="13" fill="#EEF3FF"/>
+</svg>
