@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="bg-gradient-wash pb-28 pt-40 lg:pt-48">
+    <section className="bg-gradient-wash pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-32">
       <div className="container flex flex-col items-start">
         <LogoMark className="h-16 w-16" />
         <p className="mt-8 font-display text-7xl font-semibold text-outline-navy" aria-hidden>404</p>

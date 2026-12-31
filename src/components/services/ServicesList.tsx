@@ -18,7 +18,7 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
       id="services"
       className={cn(
         "relative overflow-hidden bg-mist",
-        preview ? "pb-24 pt-28 lg:pb-32 lg:pt-40" : "py-28 lg:py-40",
+        preview ? "pb-14 pt-14 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20" : "py-14 sm:py-16 lg:py-20",
       )}
     >
       <div className="container relative">
@@ -44,7 +44,7 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
         </div>
 
         {!preview && (
-          <div className="mt-20 grid gap-x-14 gap-y-20 lg:grid-cols-2 lg:gap-y-8 lg:pb-20">
+          <div className="mt-12 grid gap-x-14 gap-y-12 lg:grid-cols-2 lg:gap-y-8 lg:pb-20">
             {services.map((s, i) => {
               const Icon = s.icon;
               return (
@@ -102,10 +102,10 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
 
       {preview && (
         <>
-          <Reveal className="relative mt-14 lg:mt-20">
+          <Reveal className="relative mt-10 lg:mt-14">
             <ServicesCarousel />
           </Reveal>
-          <div className="container relative mt-9 lg:mt-12">
+          <div className="container relative mt-6 lg:mt-8">
             <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
               <Link href="/services" className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white px-7 py-3.5 font-semibold text-navy-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-royal-600 hover:text-royal-700">
                 View all services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

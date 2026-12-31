@@ -1,7 +1,7 @@
 import {
   BrainCircuit,
-  Clapperboard,
   Code2,
+  Megaphone,
   Palette,
   PenTool,
   Smartphone,
@@ -176,41 +176,21 @@ export const services: ServiceEntry[] = [
       "These interface kits are part of our design work — get in touch and we will walk you through the full files.",
   },
   {
-    slug: "ai-video",
+    slug: "digital-marketing-seo",
     index: "06",
-    title: "AI-Generated Videos",
-    shortTitle: "AI Video",
-    cardTitle: "AI Video Production",
-    description: "AI powered video content to elevate your marketing campaign.",
-    href: "/ai-video",
-    icon: Clapperboard,
+    title: "Digital Marketing and SEO",
+    shortTitle: "Digital Marketing and SEO",
+    cardTitle: "Digital Marketing and SEO",
+    description:
+      "Grow your reach and attract qualified visitors with strategic digital marketing and search optimization.",
+    href: "/digital-marketing-seo",
+    icon: Megaphone,
     accent: "from-navy-700 to-electric-500",
     image: {
-      src: "/assets/services/ai-video.avif",
-      alt: "Video editing suite showing a graded music clip, editing timeline and color-grading wheels",
+      src: "/assets/services/graphic-design.avif",
+      alt: "Creative studio desk with a monitor displaying digital artwork and design tools",
     },
-    portfolio: [
-      {
-        title: "Product Demo",
-        category: "Marketing",
-        description: "AI-generated product demonstration video.",
-      },
-      {
-        title: "Social Media Ad",
-        category: "Advertising",
-        description: "Short, engaging video ad for social media platforms.",
-      },
-      {
-        title: "Explainer Video",
-        category: "Storytelling",
-        description: "Animated explainer video simplifying complex concepts.",
-      },
-      {
-        title: "Virtual Presenter",
-        category: "Communication",
-        description: "AI avatar presenting company updates.",
-      },
-    ],
+    portfolio: [],
   },
 ];
 

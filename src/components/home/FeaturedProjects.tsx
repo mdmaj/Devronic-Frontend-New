@@ -6,7 +6,7 @@ import { projects } from "@/data/content";
 /** Premium studio portfolio: large asymmetric showcases, parallax imagery. */
 export default function FeaturedProjects() {
   return (
-    <section id="projects" className="relative overflow-hidden bg-white py-28 lg:py-40">
+    <section id="projects" className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
       <p aria-hidden className="pointer-events-none absolute right-0 top-10 select-none font-display text-[15vw] font-bold uppercase leading-none text-navy-800/[0.035]">
         Work
       </p>
@@ -26,7 +26,7 @@ export default function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <div className="mt-20 space-y-28 lg:mt-28 lg:space-y-40">
+        <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-20">
           {projects.map((p, i) => (
             <ProjectShowcase key={p.title} project={p} index={i} />
           ))}

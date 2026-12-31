@@ -10,16 +10,16 @@ import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 /** Per-project asymmetric placement on a 12-col grid (desktop). */
 const layouts = [
-  { visual: "lg:col-span-8", info: "lg:col-span-4 lg:self-end" },
-  { visual: "lg:col-span-8 lg:col-start-5", info: "lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:self-center" },
-  { visual: "lg:col-span-7 lg:col-start-2", info: "lg:col-span-4 lg:col-start-10 lg:self-center" },
+  { visual: "lg:col-span-6", info: "lg:col-span-5 lg:self-center" },
+  { visual: "lg:col-span-6 lg:col-start-7", info: "lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-center" },
+  { visual: "lg:col-span-6 lg:col-start-2", info: "lg:col-span-5 lg:col-start-8 lg:self-center" },
 ];
 
 export default function ProjectShowcase({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-36, 36]);
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-24, 24]);
   const layout = layouts[index % layouts.length];
 
   return (

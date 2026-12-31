@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-gradient-wash pb-16 pt-36 lg:pb-24 lg:pt-44">
+      <section className="bg-gradient-wash pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-32">
         <div className="container">
           <SectionHeading
             as="h1"
@@ -27,7 +27,7 @@ export default function AboutPage() {
             title={<>We build future-ready <span className="bg-gradient-to-r from-royal-600 to-cyana-500 bg-clip-text text-transparent">software</span></>}
             lead={aboutCopy.subline}
           />
-          <div className="mt-14 grid items-center gap-12 lg:grid-cols-12">
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-7">
               <p className="text-xl leading-relaxed text-ink">{aboutCopy.paragraph}</p>
               <p className="mt-6 max-w-2xl leading-relaxed text-ink">

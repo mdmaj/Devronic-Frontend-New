@@ -54,7 +54,41 @@ export interface Project {
   visualAlt: string;
 }
 
+/** One activity inside a process stage, paired with its Lucide icon. */
+export interface ProcessActivity {
+  label: string;
+  icon: LucideIcon;
+}
+
+/** One tangible output of a process stage, paired with its Lucide icon. */
+export interface ProcessDeliverable {
+  label: string;
+  icon: LucideIcon;
+}
+
 export interface ProcessStep {
   title: string;
   description: string;
+  /** Stage identity icon (Lucide). */
+  icon: LucideIcon;
+  /** Short, action-oriented activities carried out during the stage. */
+  activities: ProcessActivity[];
+  /** Tangible outputs produced by the stage. */
+  deliverables: ProcessDeliverable[];
+  /** Relevant technologies from the site's existing named stack. */
+  technologies?: string[];
+}
+
+/** Question/answer pair rendered by the FAQ accordion. */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/** A verified, client-approved testimonial. Never seed with invented content. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
 }

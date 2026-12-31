@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CursorParticleTrail from "@/components/ui/CursorParticleTrail";
 import { site } from "@/data/site";
 import { HOME_TITLE, OG_IMAGE, SITE_URL } from "@/lib/metadata";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
+        <CursorParticleTrail />
       </body>
     </html>
   );

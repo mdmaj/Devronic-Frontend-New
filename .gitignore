@@ -1,4 +1,5 @@
 node_modules/
+.next-nav-verify
 .next/
 .next-qa/
 out/

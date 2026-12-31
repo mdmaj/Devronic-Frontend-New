@@ -14,7 +14,7 @@ const SERVICE_LABELS: Record<string, string> = {
   "ai-ml": "AI & ML Solutions",
   "graphic-design": "Graphic Designing",
   "ui-ux": "UI/UX Designing",
-  "ai-video": "AI-Generated Videos",
+  "digital-marketing-seo": "Digital Marketing and SEO",
   other: "Other",
 };
 

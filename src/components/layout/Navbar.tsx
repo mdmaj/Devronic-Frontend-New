@@ -20,10 +20,21 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hash, setHash] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+    };
+  }, [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -82,8 +93,23 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    !href.includes("#") && (href === "/" ? pathname === "/" : pathname?.startsWith(href));
+  // Next.js updates the hash through history.pushState (no hashchange event), so the
+  // active indicator is synced from link clicks as well as native hash/back-forward changes.
+  const onNavClick = (href: string) => {
+    if (href.includes("#")) setHash(`#${href.split("#")[1]}`);
+    else if (href === "/") setHash("");
+  };
+
+  // Hash links (e.g. Work -> /#projects) are only active when their anchor is in the URL,
+  // and Home steps aside for them so /#projects highlights Work rather than Home.
+  const isActive = (href: string) => {
+    if (href.includes("#")) {
+      const [path, anchor] = href.split("#");
+      return pathname === (path || "/") && hash === `#${anchor}`;
+    }
+    if (href === "/") return pathname === "/" && hash !== "#projects";
+    return !!pathname?.startsWith(href);
+  };
 
   return (
     <>
@@ -106,7 +132,8 @@ export default function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                aria-current={isActive(l.href) ? "page" : undefined}
+                onClick={() => onNavClick(l.href)}
+                aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
                 className={cn(
                   "group relative whitespace-nowrap py-2 text-[0.95rem] font-medium text-ink transition-colors hover:text-navy-900",
                   isActive(l.href) && "text-navy-900",
@@ -166,7 +193,10 @@ export default function Navbar() {
                 >
                   <Link
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      onNavClick(l.href);
+                      setOpen(false);
+                    }}
                     className="group flex items-center justify-between py-3"
                   >
                     <span className="font-display text-5xl font-semibold tracking-tight text-navy-800 transition-colors group-hover:text-royal-700">{l.label}</span>

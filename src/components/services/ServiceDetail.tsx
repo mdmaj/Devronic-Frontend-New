@@ -21,7 +21,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="bg-gradient-wash pb-16 pt-36 lg:pb-20 lg:pt-44">
+      <section className="bg-gradient-wash pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-32">
         <div className="container">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             <Link href="/" className="hover:text-royal-700">Home</Link>
@@ -31,7 +31,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
             <span aria-current="page" className="font-medium text-navy-800">{service.title}</span>
           </nav>
 
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
+          <div className="mt-8 grid items-center gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <Eyebrow>Service {service.index}</Eyebrow>
               <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-navy-800 sm:text-6xl">
@@ -74,70 +74,72 @@ export default function ServiceDetail({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section id="work" className="bg-white py-20 lg:py-28">
-        <div className="container">
-          <Reveal>
-            <Eyebrow>Our work</Eyebrow>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-navy-800 sm:text-5xl">
-              {service.title} portfolio
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {service.portfolio.map((item, i) => (
-              <Reveal key={item.title} delay={Math.min(i * 0.06, 0.24)}>
-                <article className="group flex h-full flex-col rounded-[1.5rem] border border-line bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-royal-300 hover:shadow-md">
-                  {item.image ? (
-                    <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl bg-mist">
-                      <Image
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        fill
-                        unoptimized={item.image.src.endsWith(".svg")}
-                        sizes="(min-width: 640px) 45vw, calc(100vw - 96px)"
-                        style={{ objectPosition: item.image.position ?? "50% 50%" }}
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                      />
-                    </div>
-                  ) : (
-                    <div className={cn("mb-6 flex h-36 items-center justify-center rounded-2xl bg-gradient-to-br", service.accent)} aria-hidden>
-                      <Icon className="h-14 w-14 text-white/85 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
-                    </div>
-                  )}
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600">{item.category}</p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-navy-800">{item.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink">{item.description}</p>
-                  {item.link && (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${item.link.label}: ${item.title} (opens in new tab)`}
-                      className="mt-auto inline-flex items-center gap-1.5 pt-5 font-semibold text-royal-700 underline-offset-4 hover:underline"
-                    >
-                      {item.link.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
-                    </a>
-                  )}
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          {service.portfolioNote && (
-            <Reveal className="mt-10">
-              <p className="max-w-2xl leading-relaxed text-ink">{service.portfolioNote}</p>
+      {service.portfolio.length > 0 && (
+        <section id="work" className="bg-white py-14 sm:py-16 lg:py-20">
+          <div className="container">
+            <Reveal>
+              <Eyebrow>Our work</Eyebrow>
+              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-navy-800 sm:text-5xl">
+                {service.title} portfolio
+              </h2>
             </Reveal>
-          )}
-        </div>
-      </section>
 
-      <section className="bg-mist py-20">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {service.portfolio.map((item, i) => (
+                <Reveal key={item.title} delay={Math.min(i * 0.06, 0.24)}>
+                  <article className="group flex h-full flex-col rounded-[1.5rem] border border-line bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:border-royal-300 hover:shadow-md">
+                    {item.image ? (
+                      <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl bg-mist">
+                        <Image
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          fill
+                          unoptimized={item.image.src.endsWith(".svg")}
+                          sizes="(min-width: 640px) 45vw, calc(100vw - 96px)"
+                          style={{ objectPosition: item.image.position ?? "50% 50%" }}
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                      </div>
+                    ) : (
+                      <div className={cn("mb-6 flex h-36 items-center justify-center rounded-2xl bg-gradient-to-br", service.accent)} aria-hidden>
+                        <Icon className="h-14 w-14 text-white/85 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
+                      </div>
+                    )}
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-royal-600">{item.category}</p>
+                    <h3 className="mt-2 font-display text-2xl font-semibold text-navy-800">{item.title}</h3>
+                    <p className="mt-2 leading-relaxed text-ink">{item.description}</p>
+                    {item.link && (
+                      <a
+                        href={item.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.link.label}: ${item.title} (opens in new tab)`}
+                        className="mt-auto inline-flex items-center gap-1.5 pt-5 font-semibold text-royal-700 underline-offset-4 hover:underline"
+                      >
+                        {item.link.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
+                      </a>
+                    )}
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            {service.portfolioNote && (
+              <Reveal className="mt-8">
+                <p className="max-w-2xl leading-relaxed text-ink">{service.portfolioNote}</p>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="bg-mist py-14 sm:py-16 lg:py-20">
         <div className="container">
           <Reveal>
             <Eyebrow>Keep exploring</Eyebrow>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-navy-800">Related services</h2>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {related.map((r) => {
               const RIcon = r.icon;
               return (

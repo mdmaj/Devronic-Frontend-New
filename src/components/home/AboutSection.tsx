@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import ScrollRevealText from "@/components/ui/ScrollRevealText";
 import ParallaxImage from "@/components/ui/ParallaxImage";
 import { aboutCopy } from "@/data/site";
-import { services } from "@/data/services";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative overflow-hidden bg-white py-28 lg:py-40">
+    <section id="about" className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
       <p aria-hidden className="pointer-events-none absolute -top-6 right-0 select-none font-display text-[16vw] font-bold uppercase leading-none text-navy-800/[0.04]">
         About
       </p>
@@ -26,17 +25,30 @@ export default function AboutSection() {
           </span>
         </h2>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-20">
-          {/* Parallax visual */}
-          <Reveal className="lg:col-span-7">
-            <figure className="group relative overflow-hidden rounded-[2rem] border border-line shadow-lg">
+        <div className="mt-10 grid items-center gap-8 sm:mt-12 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+          {/* Primary visual */}
+          <Reveal className="relative lg:col-span-4">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-4 top-10 h-[70%] rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(10,132,255,0.16),rgba(6,182,212,0.08)_48%,transparent_74%)] blur-2xl"
+            />
+            <figure className="group relative z-10 overflow-hidden rounded-[1.75rem] border border-navy-800/10 bg-navy-950 shadow-[0_32px_80px_-36px_rgba(7,24,47,0.55)] sm:rounded-[2rem]">
               <ParallaxImage
-                src="/images/about-visual.svg"
-                alt="Abstract visual representing Devronic's software design and engineering work"
+                src="/assets/unused/ai-ml-solutions-watermarked.avif"
+                alt="Futuristic AI interface with a humanoid robot and holographic data displays, representing Devronic's intelligent software engineering"
                 className="relative aspect-[4/3] w-full overflow-hidden"
+                imgClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               />
-              <figcaption className="absolute bottom-5 left-5 flex items-center gap-3 rounded-full bg-navy-800/90 py-2.5 pl-3 pr-5 text-sm font-semibold text-white backdrop-blur">
-                <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-royal-500 to-cyana-500 font-display text-xs font-bold">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/5 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-white/10 sm:rounded-[2rem]"
+              />
+              <figcaption className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-full border border-white/10 bg-navy-900/80 py-2.5 pl-3 pr-5 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-0.5 sm:bottom-5 sm:left-5 sm:text-sm">
+                <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-500 to-cyana-500 font-display text-xs font-bold">
                   D
                 </span>
                 {aboutCopy.imageCaption}
@@ -44,8 +56,8 @@ export default function AboutSection() {
             </figure>
           </Reveal>
 
-          {/* Scroll-revealed statement + capability index */}
-          <div className="lg:col-span-5">
+          {/* Supporting statement */}
+          <div className="lg:col-span-8">
             <Reveal>
               <p className="font-semibold uppercase tracking-[0.2em] text-muted [font-size:0.72rem]">
                 {aboutCopy.subline}
@@ -55,7 +67,7 @@ export default function AboutSection() {
               text={aboutCopy.paragraph}
               className="mt-6 text-xl font-medium leading-relaxed text-navy-900 lg:text-[1.35rem] lg:leading-[1.65]"
             />
-            <Reveal delay={0.1} className="mt-10">
+            <Reveal delay={0.1} className="mt-8">
               <Link
                 href="/about"
                 className="group inline-flex items-center gap-2 font-semibold text-royal-700 underline-offset-4 hover:underline"
@@ -65,19 +77,6 @@ export default function AboutSection() {
               </Link>
             </Reveal>
 
-            <Reveal delay={0.15} className="mt-12 border-t border-line pt-8">
-              <p aria-hidden className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-muted">What we do</p>
-              <ul className="mt-4 space-y-1">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={s.href} className="group flex items-center justify-between rounded-lg px-2 py-2 font-display text-lg font-medium text-navy-800 transition-colors hover:bg-mist hover:text-royal-700">
-                      {s.title}
-                      <ArrowUpRight className="h-4 w-4 text-cyana-600 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
         </div>
       </div>

@@ -21,9 +21,9 @@ const facts = [
 
 export default function ContactPage() {
   return (
-    <section className="bg-gradient-wash pb-24 pt-36 lg:pt-44">
+    <section className="bg-gradient-wash pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-32">
       <div className="container">
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <Reveal>
               <Eyebrow>Contact</Eyebrow>

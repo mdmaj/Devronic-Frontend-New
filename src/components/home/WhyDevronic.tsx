@@ -24,8 +24,8 @@ const reasons = [
 
 export default function WhyDevronic() {
   return (
-    <section className="relative overflow-hidden bg-white py-28 lg:py-40">
-      <div className="container grid gap-16 lg:grid-cols-12">
+    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+      <div className="container grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <Reveal>
@@ -63,9 +63,9 @@ export default function WhyDevronic() {
       </div>
 
       {/* Technology marquee */}
-      <Reveal className="mt-24 lg:mt-32">
+      <Reveal className="mt-12 lg:mt-16">
         <p className="sr-only">Our tech stack: {techStack.join(", ")}</p>
-        <div aria-hidden className="overflow-hidden border-y border-navy-800/10 py-6">
+        <div aria-hidden className="overflow-hidden border-y border-navy-800/10 py-5">
           <div className="flex w-max animate-marquee-slow whitespace-nowrap motion-reduce:animate-none">
             {[0, 1].map((copy) => (
               <span key={copy} className="flex items-center">
