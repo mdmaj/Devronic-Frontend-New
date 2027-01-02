@@ -123,10 +123,10 @@ export default function Navbar() {
   return (
     <>
       {/* Floating pill navbar — fixed, centered, max 1200px */}
-      <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-5 sm:px-5 md:px-8 xl:px-10">
+      <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:top-5 sm:px-5 md:px-8 xl:px-10">
         <div
           className={cn(
-            "flex w-full max-w-[1200px] items-center justify-between gap-3 rounded-full border px-3.5 py-2.5 transition-all duration-300 sm:gap-4 sm:px-5 lg:px-6",
+            "flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-full border px-3 py-2.5 transition-all duration-300 sm:gap-4 sm:px-5 lg:px-6",
             scrolled
               ? "border-hairline/10 bg-surface/90 shadow-nav-scrolled backdrop-blur-xl"
               : "border-hairline/[0.07] bg-surface/80 shadow-nav backdrop-blur-md",
@@ -169,14 +169,14 @@ export default function Navbar() {
             <button
               ref={toggleRef}
               type="button"
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-4 type-btn text-strong sm:h-11 md:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface p-0 type-btn text-strong sm:h-11 sm:w-auto sm:gap-2 sm:px-4 md:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
             >
               {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-              {open ? "Close" : "Menu"}
+              <span className="sr-only sm:not-sr-only">{open ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>
@@ -193,10 +193,10 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-canvas pt-36 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-canvas pb-[env(safe-area-inset-bottom)] pt-[calc(var(--header-h)+1.5rem)] md:hidden"
           >
             <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden />
-            <ul className="container relative space-y-2">
+            <ul className="container relative space-y-1">
               {[...links, { label: "Contact", href: "/contact" }].map((l, i) => (
                 <motion.li
                   key={l.href + l.label}
@@ -210,7 +210,7 @@ export default function Navbar() {
                       onNavClick(l.href);
                       setOpen(false);
                     }}
-                    className="group flex items-center justify-between py-3"
+                    className="group flex min-h-16 items-center justify-between py-4"
                   >
                     <span className="type-h2 text-strong transition-colors group-hover:text-accent">{l.label}</span>
                     <ArrowUpRight className="h-6 w-6 text-highlight opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
@@ -218,7 +218,7 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="container relative border-t border-line py-7 text-sm text-muted">
+            <div className="container relative border-t border-line py-5 text-sm text-muted sm:py-7">
               <p>{site.legalName}</p>
               <p className="mt-1.5">
                 <a href={`mailto:${site.email}`} className="font-medium text-strong">{site.email}</a>
