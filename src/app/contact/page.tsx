@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
@@ -27,22 +26,22 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <Reveal>
               <Eyebrow>Contact</Eyebrow>
-              <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-navy-800">
+              <h1 className="mt-5 type-h1 text-strong">
                 {contactCopy.heading}
               </h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-ink">{contactCopy.text}</p>
+              <p className="mt-5 max-w-md type-lead text-ink">{contactCopy.text}</p>
               <address className="mt-10 space-y-6 not-italic">
                 {facts.map((f) => (
                   <div key={f.label} className="flex gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-royal-600 shadow-sm">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-accent shadow-sm">
                       <f.icon className="h-5 w-5" aria-hidden />
                     </span>
                     <div>
-                      <p className="text-sm font-medium text-muted">{f.label}</p>
+                      <p className="type-meta text-muted">{f.label}</p>
                       {f.href ? (
-                        <a href={f.href} className="break-all font-semibold text-navy-800 hover:text-royal-700">{f.value}</a>
+                        <a href={f.href} className="break-all font-semibold text-strong hover:text-accent">{f.value}</a>
                       ) : (
-                        <p className="font-semibold text-navy-800">{f.value}</p>
+                        <p className="font-semibold text-strong">{f.value}</p>
                       )}
                     </div>
                   </div>
@@ -51,10 +50,8 @@ export default function ContactPage() {
             </Reveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="rounded-[1.75rem] border border-line bg-white p-7 shadow-md sm:p-10">
-              <Suspense fallback={<p className="text-muted">Loading the form…</p>}>
-                <ContactForm />
-              </Suspense>
+            <div className="rounded-[1.75rem] border border-line bg-surface p-7 shadow-md sm:p-10">
+              <ContactForm idPrefix="contact" />
             </div>
           </Reveal>
         </div>

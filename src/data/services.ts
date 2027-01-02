@@ -11,6 +11,8 @@ import type { PortfolioItem, Service } from "@/types";
 
 interface ServiceEntry extends Omit<Service, "icon"> {
   icon: LucideIcon;
+  /** Short editorial discipline label used on the home carousel cards. */
+  discipline: string;
   portfolio: PortfolioItem[];
   portfolioNote?: string;
 }
@@ -23,6 +25,7 @@ export const services: ServiceEntry[] = [
     title: "Web Development",
     shortTitle: "Websites",
     cardTitle: "Websites",
+    discipline: "Web Engineering",
     description: "Modern, scalable, and SEO-optimized websites for every business need.",
     href: "/websites",
     icon: Code2,
@@ -70,6 +73,7 @@ export const services: ServiceEntry[] = [
     title: "Mobile App Development",
     shortTitle: "Mobile Apps",
     cardTitle: "Mobile Applications",
+    discipline: "iOS & Android",
     description: "High-performance Android & iOS apps built with robust architecture.",
     href: "/mobile-apps",
     icon: Smartphone,
@@ -93,6 +97,7 @@ export const services: ServiceEntry[] = [
     title: "AI & ML Solutions",
     shortTitle: "AI & ML",
     cardTitle: "AI & Machine Learning",
+    discipline: "Applied Intelligence",
     description: "Transform data into insights with artificial intelligence and learning.",
     href: "/ai-ml",
     icon: BrainCircuit,
@@ -131,6 +136,7 @@ export const services: ServiceEntry[] = [
     title: "Graphic Designing",
     shortTitle: "Graphic Design",
     cardTitle: "Graphic Design",
+    discipline: "Visual Identity",
     description: "Impactful branding, illustrations, and graphics for your visual identity.",
     href: "/graphic-design",
     icon: Palette,
@@ -158,6 +164,7 @@ export const services: ServiceEntry[] = [
     title: "UI/UX Designing",
     shortTitle: "UI/UX",
     cardTitle: "UI/UX Design",
+    discipline: "Product Design",
     description: "Engaging, user-centric interfaces to delight and empower your users.",
     href: "/ui-ux",
     icon: PenTool,
@@ -181,6 +188,7 @@ export const services: ServiceEntry[] = [
     title: "Digital Marketing and SEO",
     shortTitle: "Digital Marketing and SEO",
     cardTitle: "Digital Marketing and SEO",
+    discipline: "Growth & Search",
     description:
       "Grow your reach and attract qualified visitors with strategic digital marketing and search optimization.",
     href: "/digital-marketing-seo",

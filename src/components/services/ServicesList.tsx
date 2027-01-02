@@ -25,21 +25,21 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <Eyebrow>01 — What we do</Eyebrow>
-            <h2 className="mt-5 font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.98] tracking-tight text-navy-900">
+            <h2 className="mt-5 type-h2 text-strong">
               {preview ? (
                 <>Six disciplines.
-                  <span className="block bg-gradient-to-r from-royal-600 to-cyana-500 bg-clip-text text-transparent">One standard.</span>
+                  <span className="block bg-gradient-to-r from-accent to-highlight bg-clip-text text-transparent">One standard.</span>
                 </>
               ) : (
-                <>Our <span className="bg-gradient-to-r from-royal-600 to-cyana-500 bg-clip-text text-transparent">Services</span></>
+                <>Our <span className="bg-gradient-to-r from-accent to-highlight bg-clip-text text-transparent">Services</span></>
               )}
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-ink">
+            <p className="max-w-md type-lead text-ink">
               Comprehensive digital solutions engineered to transform your vision into reality.
             </p>
-            <p aria-hidden className="mt-4 font-display text-sm font-semibold tracking-[0.3em] text-navy-500">( 06 )</p>
+            <p aria-hidden className="mt-4 type-eyebrow text-muted">( 06 )</p>
           </Reveal>
         </div>
 
@@ -64,13 +64,13 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
                         {/* Soft navy scrim keeps the label legible without tinting the photo */}
                         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/15 to-transparent" />
 
-                        <span aria-hidden className="absolute left-5 top-5 inline-flex items-center rounded-full bg-white/90 px-3.5 py-1.5 font-display text-sm font-semibold tracking-widest text-navy-900 shadow-sm backdrop-blur-md">
+                        <span aria-hidden className="absolute left-5 top-5 inline-flex items-center rounded-full bg-raised/90 px-3.5 py-1.5 type-meta font-semibold text-strong shadow-sm backdrop-blur-md">
                           {s.index}
                         </span>
                         <span aria-hidden className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-navy-900/60 text-white shadow-sm backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
                           <Icon className="h-5 w-5" />
                         </span>
-                        <span className="absolute bottom-5 left-5 right-5 flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-white transition-transform duration-500 ease-out group-hover:translate-x-1 sm:text-2xl">
+                        <span className="absolute bottom-5 left-5 right-5 flex items-center gap-2.5 type-h4 text-white transition-transform duration-500 ease-out group-hover:translate-x-1">
                           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyana-300" />
                           {s.shortTitle}
                         </span>
@@ -78,16 +78,16 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
 
                       <div className="mt-7 flex items-start justify-between gap-6">
                         <div>
-                          <h3 className="font-display text-3xl font-semibold tracking-tight text-navy-900 transition-colors group-hover:text-royal-700">
+                          <h3 className="type-h3 text-strong transition-colors group-hover:text-accent">
                             {s.title}
                           </h3>
-                          <p className="mt-2.5 max-w-md leading-relaxed text-ink">{s.description}</p>
+                          <p className="mt-2.5 max-w-md type-body text-ink">{s.description}</p>
                         </div>
-                        <span aria-hidden className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-navy-200 bg-white text-navy-800 shadow-sm transition-all duration-300 group-hover:rotate-45 group-hover:border-navy-800 group-hover:bg-navy-800 group-hover:text-white">
+                        <span aria-hidden className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-strong shadow-sm transition-all duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
                           <ArrowUpRight className="h-5 w-5" />
                         </span>
                       </div>
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-royal-700">
+                      <span className="mt-4 inline-flex items-center gap-2 type-btn text-accent">
                         Explore {s.shortTitle}
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
                       </span>
@@ -102,15 +102,15 @@ export default function ServicesList({ preview = false }: { preview?: boolean })
 
       {preview && (
         <>
-          <Reveal className="relative mt-10 lg:mt-14">
+          <div className="relative mt-6 lg:mt-10">
             <ServicesCarousel />
-          </Reveal>
-          <div className="container relative mt-6 lg:mt-8">
+          </div>
+          <div className="container relative mt-3 lg:mt-5">
             <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-              <Link href="/services" className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white px-7 py-3.5 font-semibold text-navy-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-royal-600 hover:text-royal-700">
+              <Link href="/services" className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-raised px-7 py-3.5 type-btn text-strong shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
                 View all services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
-              <p className="inline-flex items-center gap-2.5 text-sm font-medium text-muted">
+              <p className="inline-flex items-center gap-2.5 type-meta text-muted">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cyana-500" />
                 <span className="hidden sm:inline">Hover to pause ·</span> Swipe or scroll to explore
               </p>

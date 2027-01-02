@@ -17,9 +17,9 @@ export default function ServicesPage() {
       <section className="bg-gradient-wash pb-8 pt-28 sm:pt-32 lg:pb-10 lg:pt-32">
         <div className="container">
           <Eyebrow>What we do</Eyebrow>
-          <h1 className="mt-5 max-w-3xl font-display text-5xl font-semibold leading-[1.05] tracking-tight text-navy-800 sm:text-6xl">
+          <h1 className="mt-5 max-w-3xl type-h1 text-strong">
             Services built around your{" "}
-            <span className="bg-gradient-to-r from-royal-600 to-cyana-500 bg-clip-text text-transparent">vision</span>
+            <span className="bg-gradient-to-r from-accent to-highlight bg-clip-text text-transparent">vision</span>
           </h1>
         </div>
       </section>

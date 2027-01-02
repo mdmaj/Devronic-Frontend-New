@@ -19,10 +19,10 @@ const SATELLITE_POSITIONS = [
 ] as const;
 
 const SATELLITE_TONES = [
-  "text-royal-600",
-  "text-cyana-600",
-  "text-electric-500",
-  "text-navy-700",
+  "text-accent",
+  "text-highlight",
+  "text-electric-400",
+  "text-strong",
 ] as const;
 
 const DOTS = [
@@ -45,22 +45,22 @@ export default function StageVisual({ step, reduce }: { step: ProcessStep; reduc
       className="relative flex h-[11.5rem] w-full max-w-[19rem] items-center justify-center sm:h-[13.5rem] sm:max-w-[21rem] lg:h-[16.5rem] lg:max-w-[23rem]"
     >
       {/* Concentric guides + soft brand glow (CSS only) */}
-      <div className="pointer-events-none absolute h-44 w-44 rounded-full border border-dashed border-navy-200/80 sm:h-52 sm:w-52 lg:h-64 lg:w-64" />
-      <div className="pointer-events-none absolute h-32 w-32 rounded-full border border-navy-100 sm:h-36 sm:w-36 lg:h-44 lg:w-44" />
-      <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(15,78,216,0.10),rgba(6,182,212,0.04)_55%,transparent_72%)] sm:h-60 sm:w-60 lg:h-72 lg:w-72" />
+      <div className="pointer-events-none absolute h-44 w-44 rounded-full border border-dashed border-line-strong/80 sm:h-52 sm:w-52 lg:h-64 lg:w-64" />
+      <div className="pointer-events-none absolute h-32 w-32 rounded-full border border-line sm:h-36 sm:w-36 lg:h-44 lg:w-44" />
+      <div className="pointer-events-none absolute h-48 w-48 rounded-full bg-glow-stage sm:h-60 sm:w-60 lg:h-72 lg:w-72" />
 
       {/* Central stage icon tile */}
       <motion.div
         initial={reduce ? false : { scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={reduce ? { duration: 0 } : { duration: 0.45, ease: EASE }}
-        className="relative z-10 flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-royal-600 via-electric-500 to-cyana-500 text-white shadow-[0_18px_36px_rgba(15,78,216,0.26)] sm:h-24 sm:w-24 lg:h-[6.25rem] lg:w-[6.25rem]"
+        className="relative z-10 flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-royal-600 via-electric-500 to-cyana-500 text-white shadow-icon sm:h-24 sm:w-24 lg:h-[6.25rem] lg:w-[6.25rem]"
       >
         <StageIcon className="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11" strokeWidth={1.5} />
 
         {/* Lead deliverable badge */}
         {LeadDeliverableIcon && (
-          <span className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-xl border border-line bg-white text-royal-600 shadow-md sm:h-9 sm:w-9">
+          <span className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-xl border border-line bg-surface text-accent shadow-md sm:h-9 sm:w-9">
             <LeadDeliverableIcon className="h-4 w-4 sm:h-[1.1rem] sm:w-[1.1rem]" strokeWidth={1.75} />
           </span>
         )}
@@ -89,11 +89,11 @@ export default function StageVisual({ step, reduce }: { step: ProcessStep; reduc
                   ? undefined
                   : { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: i * 0.55 }
               }
-              className={`relative flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white shadow-md sm:h-11 sm:w-11 sm:rounded-2xl ${tone}`}
+              className={`relative flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface shadow-md sm:h-11 sm:w-11 sm:rounded-2xl ${tone}`}
             >
               <ActivityIcon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.75} />
               <span
-                className={`absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full ring-2 ring-white ${dot}`}
+                className={`absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full ring-2 ring-surface ${dot}`}
               />
             </motion.div>
           </motion.div>

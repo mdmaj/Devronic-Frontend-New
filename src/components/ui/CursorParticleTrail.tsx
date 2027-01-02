@@ -19,8 +19,12 @@ import { useEffect, useRef } from "react";
  * - Fixed particle pools and reusable typed arrays for the velocity field.
  * - Snowflake sprites (round, soft mist, two six-arm crystal variants) are
  *   pre-rendered once per palette colour and blitted with drawImage.
- * - Runs only on fine-pointer devices without reduced-motion; pauses when the
- *   tab is hidden. No React state is used, so the component never re-renders.
+ * - Desktop uses pointer hover; touch and pen drags stir the same wake, and a
+ *   tap leaves a small puff. Passive touch listeners keep the trail following
+ *   the finger during native scrolling without ever blocking it. Ambient snow
+ *   runs everywhere (lighter on coarse pointers).
+ * - Disabled for reduced-motion; pauses when the tab is hidden. No React state
+ *   is used, so the component never re-renders.
  * - WebGL was evaluated and not needed: ~50×33 field cells + ~420 sprites stay
  *   well inside a 60 fps Canvas 2D budget without adding a dependency.
  */
@@ -86,6 +90,20 @@ function hexToRgb(hex: string): [number, number, number] {
   const value = hex.replace("#", "");
   const int = Number.parseInt(value, 16);
   return [(int >> 16) & 255, (int >> 8) & 255, int & 255];
+}
+
+/** Parse a CSS hex colour, returning null for anything malformed. */
+function parseHex(value: string): [number, number, number] | null {
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim());
+  if (!match) return null;
+  let hex = match[1];
+  if (hex.length === 3) {
+    hex = hex
+      .split("")
+      .map((c) => c + c)
+      .join("");
+  }
+  return hexToRgb(`#${hex}`);
 }
 
 /** Soft round snowball: crisp centre, gentle halo. */
@@ -288,7 +306,7 @@ export default function CursorParticleTrail() {
     if (!ctx) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
 
     type SpriteSet = {
       round: HTMLCanvasElement[];
@@ -298,10 +316,55 @@ export default function CursorParticleTrail() {
       round: palette.map(createRoundSprite),
       crystal: palette.map((hex) => [createCrystalSprite(hex, 0), createCrystalSprite(hex, 1)]),
     });
-    const sprites: Record<Tone, SpriteSet> = {
-      light: buildSprites(PALETTE.light),
-      dark: buildSprites(PALETTE.dark),
+    // Palette lives in globals.css (theme tokens) so brand colours stay
+    // centralised; the hardcoded PALETTE values remain as SSR-safe fallbacks.
+    const readPalette = (tone: Tone): readonly string[] => {
+      const styles = getComputedStyle(document.documentElement);
+      return PALETTE[tone].map((fallback, i) => {
+        const value = styles.getPropertyValue(`--particle-on-${tone}-${i + 1}`).trim();
+        return /^#[0-9a-f]{3,8}$/i.test(value) ? value : fallback;
+      });
     };
+    let sprites: Record<Tone, SpriteSet> = {
+      light: buildSprites(readPalette("light")),
+      dark: buildSprites(readPalette("dark")),
+    };
+
+    type Mist = {
+      from: [number, number, number];
+      to: [number, number, number];
+      maxAlpha: number;
+    };
+    const readMist = (): Mist => {
+      const styles = getComputedStyle(document.documentElement);
+      const from = parseHex(styles.getPropertyValue("--particle-mist-from")) ?? [96, 165, 250];
+      const to = parseHex(styles.getPropertyValue("--particle-mist-to")) ?? [56, 189, 248];
+      const alpha = Number.parseInt(
+        styles.getPropertyValue("--particle-mist-alpha").trim(),
+        10,
+      );
+      return {
+        from,
+        to,
+        maxAlpha: Number.isFinite(alpha) ? alpha : DYE_MAX_ALPHA,
+      };
+    };
+    let mist = readMist();
+
+    // Re-read theme-driven palettes when the html theme class changes so
+    // toggling light/dark swaps particles and mist to the right palette.
+    const refreshThemeAssets = () => {
+      sprites = {
+        light: buildSprites(readPalette("light")),
+        dark: buildSprites(readPalette("dark")),
+      };
+      mist = readMist();
+    };
+    const themeObserver = new MutationObserver(refreshThemeAssets);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const trail: Particle[] = Array.from({ length: MAX_TRAIL }, createParticle);
     const ambient: Particle[] = Array.from({ length: MAX_AMBIENT }, createParticle);
@@ -320,6 +383,9 @@ export default function CursorParticleTrail() {
     let lastToneCheck = 0;
     let lastBurst = 0;
     let ambientToneCursor = 0;
+    let ambientCount = MAX_AMBIENT;
+    let activePenId: number | null = null;
+    let activeFingerId: number | null = null;
 
     // --- Wake velocity field (px/s), coarse grid over the viewport ---------
     let cols = 2;
@@ -939,7 +1005,7 @@ export default function CursorParticleTrail() {
         dirY *= decay;
         if (Math.hypot(dirX, dirY) < 0.35) hasDir = false;
 
-        // Slow, sparse drift around a resting cursor; the wake keeps moving.
+        // Slow, sparse drift around a resting cursor/finger; the wake keeps moving.
         if (pointer.inside && now - pointer.lastMove > 140) {
           idleCarry += dt;
           if (idleCarry >= 0.13) {
@@ -957,18 +1023,18 @@ export default function CursorParticleTrail() {
       }
 
       for (let i = 0; i < MAX_TRAIL; i++) updateParticle(trail[i], dt, windX);
-      for (let i = 0; i < MAX_AMBIENT; i++) updateParticle(ambient[i], dt, windX);
+      for (let i = 0; i < ambientCount; i++) updateParticle(ambient[i], dt, windX);
 
       // Refresh ambient flake tone on a round-robin so they stay legible when
       // drifting between light and dark sections (2 hit-tests per frame).
       for (let n = 0; n < 2; n++) {
-        const idx = (ambientToneCursor + n) % MAX_AMBIENT;
+        const idx = (ambientToneCursor + n) % ambientCount;
         const p = ambient[idx];
         if (p.active && p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height) {
           p.tone = isDarkBackgroundAt(p.x, p.y, now) ? "dark" : "light";
         }
       }
-      ambientToneCursor = (ambientToneCursor + 2) % MAX_AMBIENT;
+      ambientToneCursor = (ambientToneCursor + 2) % ambientCount;
     };
 
     const drawOne = (p: Particle, alpha: number) => {
@@ -1008,7 +1074,7 @@ export default function CursorParticleTrail() {
       }
     };
 
-    /** Renders the advected mist field as a soft, upscaled icy-blue dye layer. */
+    /** Renders the advected mist field as a soft, upscaled dye layer. */
     const renderDye = () => {
       if (!dyeCtx || !dyeImage || !dyeCanvas) return;
       const data = dyeImage.data;
@@ -1029,11 +1095,11 @@ export default function CursorParticleTrail() {
           }
           if (d > 1) d = 1;
           const shade = d * d * (3 - 2 * d);
-          // Blend #60A5FA → #38BDF8 with density; alpha stays low and soft.
-          data[o] = 96 - 40 * shade;
-          data[o + 1] = 165 + 24 * shade;
-          data[o + 2] = 250 - 2 * shade;
-          data[o + 3] = Math.pow(d, 0.8) * DYE_MAX_ALPHA;
+          // Blend mist-from → mist-to with density; alpha stays low and soft.
+          data[o] = mist.from[0] + (mist.to[0] - mist.from[0]) * shade;
+          data[o + 1] = mist.from[1] + (mist.to[1] - mist.from[1]) * shade;
+          data[o + 2] = mist.from[2] + (mist.to[2] - mist.from[2]) * shade;
+          data[o + 3] = Math.pow(d, 0.8) * mist.maxAlpha;
           if (i < minI) minI = i;
           if (i > maxI) maxI = i;
           if (j < minJ) minJ = j;
@@ -1086,7 +1152,10 @@ export default function CursorParticleTrail() {
 
     const resetState = () => {
       for (let i = 0; i < MAX_TRAIL; i++) trail[i].active = false;
-      for (let i = 0; i < MAX_AMBIENT; i++) initAmbientParticle(ambient[i], true);
+      // Coarse pointers (phones/tablets) run a lighter ambient snowfall.
+      ambientCount = coarseQuery.matches ? 30 : MAX_AMBIENT;
+      for (let i = 0; i < MAX_AMBIENT; i++) ambient[i].active = false;
+      for (let i = 0; i < ambientCount; i++) initAmbientParticle(ambient[i], true);
       fieldX.fill(0);
       fieldY.fill(0);
       dye.fill(0);
@@ -1102,11 +1171,13 @@ export default function CursorParticleTrail() {
       pointer.inside = false;
       pointer.vx = 0;
       pointer.vy = 0;
+      activePenId = null;
+      activeFingerId = null;
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, width, height);
     };
 
-    const canRun = () => !motionQuery.matches && pointerQuery.matches;
+    const canRun = () => !motionQuery.matches;
 
     const start = () => {
       if (running || !canRun()) return;
@@ -1124,21 +1195,97 @@ export default function CursorParticleTrail() {
       resetState();
     };
 
+    /** A small radial puff + mist when a finger/pen first lands. */
+    const puffAt = (x: number, y: number) => {
+      if (!running) return;
+      tone = isDarkBackgroundAt(x, y, performance.now()) ? "dark" : "light";
+      lastToneCheck = performance.now();
+      for (let i = 0; i < 5; i++) spawnTrail(x, y, tone, 0.9);
+      addDyeBlob(x, y, 18, 0.1);
+    };
+
+    const engage = (x: number, y: number, puff: boolean) => {
+      const wasInside = pointer.inside;
+      pointer.inside = true;
+      pointer.x = pointer.lastX = x;
+      pointer.y = pointer.lastY = y;
+      pointer.vx = 0;
+      pointer.vy = 0;
+      pointer.lastMove = performance.now();
+      lastToneCheck = 0;
+      hasDir = false;
+      lastBurst = 0;
+      if (puff || !wasInside) puffAt(x, y);
+    };
+
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      if (!pointer.inside) {
-        pointer.inside = true;
-        pointer.x = pointer.lastX = event.clientX;
-        pointer.y = pointer.lastY = event.clientY;
-        pointer.vx = 0;
-        pointer.vy = 0;
-        pointer.lastMove = performance.now();
-        lastToneCheck = 0;
-        hasDir = false;
+      if (event.pointerType === "mouse") {
+        // Hovering mouse drives the trail directly.
+        if (!pointer.inside) {
+          pointer.inside = true;
+          pointer.x = pointer.lastX = event.clientX;
+          pointer.y = pointer.lastY = event.clientY;
+          pointer.vx = 0;
+          pointer.vy = 0;
+          pointer.lastMove = performance.now();
+          lastToneCheck = 0;
+          hasDir = false;
+          return;
+        }
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
         return;
       }
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
+      // Pen only stirs while touching the screen (never on hover).
+      if (event.pointerType === "pen" && activePenId === event.pointerId) {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      }
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== "pen" || activePenId !== null) return;
+      activePenId = event.pointerId;
+      engage(event.clientX, event.clientY, true);
+    };
+
+    const releasePen = (event: PointerEvent) => {
+      if (event.pointerType !== "pen" || event.pointerId !== activePenId) return;
+      activePenId = null;
+      onPointerExit();
+    };
+
+    // Touch is handled through passive touch events rather than pointer events
+    // so the trail keeps following the finger even after the browser takes over
+    // the gesture for native scrolling (pointer events get canceled on scroll).
+    const findTouch = (list: TouchList, id: number): Touch | null => {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].identifier === id) return list[i];
+      }
+      return null;
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (activeFingerId !== null) return; // primary finger only
+      const t = event.changedTouches[0];
+      if (!t) return;
+      activeFingerId = t.identifier;
+      engage(t.clientX, t.clientY, true);
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (activeFingerId === null) return;
+      const t = findTouch(event.touches, activeFingerId);
+      if (!t) return;
+      pointer.x = t.clientX;
+      pointer.y = t.clientY;
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (activeFingerId === null) return;
+      if (!findTouch(event.changedTouches, activeFingerId)) return;
+      activeFingerId = null;
+      onPointerExit();
     };
 
     const onPointerExit = () => {
@@ -1149,7 +1296,13 @@ export default function CursorParticleTrail() {
     };
 
     const onMouseOut = (event: MouseEvent) => {
-      if (!event.relatedTarget) onPointerExit();
+      if (!event.relatedTarget && activePenId === null) onPointerExit();
+    };
+
+    const onBlur = () => {
+      activePenId = null;
+      activeFingerId = null;
+      onPointerExit();
     };
 
     const onResize = () => {
@@ -1181,25 +1334,40 @@ export default function CursorParticleTrail() {
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", releasePen, { passive: true });
+    window.addEventListener("pointercancel", releasePen, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     window.addEventListener("mouseout", onMouseOut, { passive: true });
-    window.addEventListener("blur", onPointerExit);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("resize", onResize, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
     motionQuery.addEventListener("change", onPreferenceChange);
-    pointerQuery.addEventListener("change", onPreferenceChange);
+    coarseQuery.addEventListener("change", onPreferenceChange);
 
     if (!document.hidden) start();
 
     return () => {
       running = false;
+      themeObserver.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", releasePen);
+      window.removeEventListener("pointercancel", releasePen);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("mouseout", onMouseOut);
-      window.removeEventListener("blur", onPointerExit);
+      window.removeEventListener("blur", onBlur);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onPreferenceChange);
-      pointerQuery.removeEventListener("change", onPreferenceChange);
+      coarseQuery.removeEventListener("change", onPreferenceChange);
       ctx.clearRect(0, 0, width, height);
     };
   }, []);

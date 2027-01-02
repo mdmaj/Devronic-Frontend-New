@@ -3,7 +3,8 @@ import Hero from "@/components/home/Hero";
 import AboutSection from "@/components/home/AboutSection";
 import ServicesList from "@/components/services/ServicesList";
 import WhyDevronic from "@/components/home/WhyDevronic";
-import FeaturedProjects from "@/components/home/FeaturedProjects";
+import IndustriesSection from "@/components/home/IndustriesSection";
+import ClientsSection from "@/components/home/ClientsSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import Testimonials from "@/components/home/Testimonials";
 import FaqSection from "@/components/home/FaqSection";
@@ -17,11 +18,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
       <ServicesList preview />
+      <IndustriesSection />
+      <AboutSection />
       <WhyDevronic />
-      <FeaturedProjects />
       <ProcessSection />
+      <ClientsSection />
       <Testimonials />
       <FaqSection />
       <ContactCta />

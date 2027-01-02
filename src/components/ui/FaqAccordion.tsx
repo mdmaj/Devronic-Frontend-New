@@ -39,13 +39,13 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <div className="border-t border-navy-800/10">
+    <div className="border-t border-hairline/10">
       {items.map((item, i) => {
         const open = openIndex === i;
         const buttonId = `faq-button-${i}`;
         const panelId = `faq-panel-${i}`;
         return (
-          <div key={item.question} className="border-b border-navy-800/10">
+          <div key={item.question} className="border-b border-hairline/10">
             <h3>
               <button
                 ref={(el) => {
@@ -61,8 +61,8 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               >
                 <span
                   className={cn(
-                    "font-display text-lg font-semibold leading-snug tracking-tight transition-colors sm:text-xl",
-                    open ? "text-royal-700" : "text-navy-900 group-hover:text-royal-700",
+                    "type-h4 transition-colors",
+                    open ? "text-accent" : "text-strong group-hover:text-accent",
                   )}
                 >
                   {item.question}
@@ -72,8 +72,8 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                   className={cn(
                     "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
                     open
-                      ? "rotate-45 border-royal-600 bg-royal-600 text-white"
-                      : "border-navy-200 bg-white text-navy-800 group-hover:border-royal-400 group-hover:text-royal-700",
+                      ? "rotate-45 border-brand bg-brand text-on-brand"
+                      : "border-line-strong bg-surface text-strong group-hover:border-accent/60 group-hover:text-accent",
                   )}
                 >
                   <Plus className="h-4 w-4" />
@@ -93,7 +93,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-7 pr-4 text-base leading-relaxed text-ink sm:pr-12 sm:text-[1.0625rem]">
+                  <p className="max-w-2xl pb-7 pr-4 type-body text-ink sm:pr-12">
                     {item.answer}
                   </p>
                 </motion.div>

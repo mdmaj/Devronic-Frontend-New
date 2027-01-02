@@ -26,46 +26,46 @@ export default function FaqSection() {
           <div className="lg:sticky lg:top-32">
             <Reveal>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.0] tracking-tight text-navy-900">
+              <h2 className="mt-5 type-h2 text-strong">
                 Frequently asked
-                <span className="block bg-gradient-to-r from-royal-600 to-cyana-500 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-accent to-highlight bg-clip-text text-transparent">
                   questions.
                 </span>
               </h2>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-ink">
+              <p className="mt-6 max-w-md type-lead text-ink">
                 Clear answers about working with Devronic — our services, process,
                 technology, timelines, pricing and support.
               </p>
             </Reveal>
 
             <Reveal delay={0.1} className="mt-10">
-              <div className="max-w-md rounded-[1.5rem] border border-line bg-white p-6 shadow-sm sm:p-7">
-                <p className="font-display text-xl font-semibold tracking-tight text-navy-900">
+              <div className="max-w-md rounded-[1.5rem] border border-line bg-raised p-6 shadow-sm sm:p-7">
+                <p className="type-h4 text-strong">
                   Still have a question?
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink">
+                <p className="mt-2 type-small text-ink">
                   Tell us what you have in mind and we&apos;ll get back to you.
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-5 inline-flex items-center gap-2 rounded-full bg-navy-800 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-royal-700"
+                  className="group mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 type-btn text-on-primary shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
                 >
                   Start a conversation
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-medium">
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 type-small font-medium">
                   <a
                     href={site.phoneHref}
-                    className="inline-flex items-center gap-2 text-navy-800 transition-colors hover:text-royal-700"
+                    className="inline-flex items-center gap-2 text-strong transition-colors hover:text-accent"
                   >
-                    <Phone className="h-4 w-4 text-royal-600" aria-hidden />
+                    <Phone className="h-4 w-4 text-accent" aria-hidden />
                     {site.phoneDisplay}
                   </a>
                   <a
                     href={`mailto:${site.email}`}
-                    className="inline-flex items-center gap-2 break-all text-navy-800 transition-colors hover:text-royal-700"
+                    className="inline-flex items-center gap-2 break-all text-strong transition-colors hover:text-accent"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-royal-600" aria-hidden />
+                    <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                     {site.email}
                   </a>
                 </div>

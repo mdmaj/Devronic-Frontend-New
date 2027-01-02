@@ -6,15 +6,19 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { LogoLockup } from "@/components/ui/Logo";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Work", href: "/#projects" },
+  { label: "Industries", href: "/#industries" },
   { label: "About", href: "/about" },
 ];
+
+const servicePaths = new Set(services.map((service) => service.href));
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -100,14 +104,19 @@ export default function Navbar() {
     else if (href === "/") setHash("");
   };
 
-  // Hash links (e.g. Work -> /#projects) are only active when their anchor is in the URL,
-  // and Home steps aside for them so /#projects highlights Work rather than Home.
+  // Hash links (e.g. Industries -> /#industries) are only active when their anchor is in the URL.
+  // Industry detail routes (/industries/[slug]) also highlight Industries, and Home steps aside
+  // for /#industries so it highlights Industries rather than Home.
   const isActive = (href: string) => {
     if (href.includes("#")) {
       const [path, anchor] = href.split("#");
+      if (anchor === "industries" && pathname?.startsWith("/industries")) return true;
       return pathname === (path || "/") && hash === `#${anchor}`;
     }
-    if (href === "/") return pathname === "/" && hash !== "#projects";
+    if (href === "/") return pathname === "/" && hash !== "#industries";
+    if (href === "/services") {
+      return pathname === "/services" || (!!pathname && servicePaths.has(pathname));
+    }
     return !!pathname?.startsWith(href);
   };
 
@@ -119,8 +128,8 @@ export default function Navbar() {
           className={cn(
             "flex w-full max-w-[1200px] items-center justify-between gap-3 rounded-full border px-3.5 py-2.5 transition-all duration-300 sm:gap-4 sm:px-5 lg:px-6",
             scrolled
-              ? "border-navy-800/10 bg-white/90 shadow-[0_12px_40px_rgba(7,24,47,0.10)] backdrop-blur-xl"
-              : "border-navy-800/[0.07] bg-white/80 shadow-[0_4px_24px_rgba(7,24,47,0.06)] backdrop-blur-md",
+              ? "border-hairline/10 bg-surface/90 shadow-nav-scrolled backdrop-blur-xl"
+              : "border-hairline/[0.07] bg-surface/80 shadow-nav backdrop-blur-md",
           )}
         >
           <Link href="/" className="shrink-0 rounded-lg">
@@ -135,37 +144,41 @@ export default function Navbar() {
                 onClick={() => onNavClick(l.href)}
                 aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
                 className={cn(
-                  "group relative whitespace-nowrap py-2 text-[0.95rem] font-medium text-ink transition-colors hover:text-navy-900",
-                  isActive(l.href) && "text-navy-900",
+                  "group relative whitespace-nowrap py-2 type-nav text-ink transition-colors hover:text-strong",
+                  isActive(l.href) && "text-strong",
                 )}
               >
                 {l.label}
-                <span aria-hidden className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-gradient-to-r from-royal-600 to-cyana-500 transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100", isActive(l.href) && "origin-left scale-x-100")} />
+                <span aria-hidden className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-gradient-to-r from-accent to-highlight transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100", isActive(l.href) && "origin-left scale-x-100")} />
               </Link>
             ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <ThemeToggle />
             <Link
               href="/contact"
-              className="group inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-navy-800 pl-5 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-royal-700 lg:h-11 lg:pl-6"
+              className="group hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-primary pl-5 pr-1.5 type-btn text-on-primary transition-colors hover:bg-primary-hover md:inline-flex lg:h-11 lg:pl-6"
             >
               Start a project
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-on-primary/15 transition-transform group-hover:translate-x-0.5">
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </span>
             </Link>
-          </nav>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 font-display text-sm font-semibold text-navy-800 sm:h-11 md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
-            {open ? "Close" : "Menu"}
-          </button>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-4 type-btn text-strong sm:h-11 md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -180,7 +193,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-white pt-36 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-canvas pt-36 md:hidden"
           >
             <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden />
             <ul className="container relative space-y-2">
@@ -199,8 +212,8 @@ export default function Navbar() {
                     }}
                     className="group flex items-center justify-between py-3"
                   >
-                    <span className="font-display text-5xl font-semibold tracking-tight text-navy-800 transition-colors group-hover:text-royal-700">{l.label}</span>
-                    <ArrowUpRight className="h-6 w-6 text-cyana-600 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                    <span className="type-h2 text-strong transition-colors group-hover:text-accent">{l.label}</span>
+                    <ArrowUpRight className="h-6 w-6 text-highlight opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
                   </Link>
                 </motion.li>
               ))}
@@ -208,9 +221,9 @@ export default function Navbar() {
             <div className="container relative border-t border-line py-7 text-sm text-muted">
               <p>{site.legalName}</p>
               <p className="mt-1.5">
-                <a href={`mailto:${site.email}`} className="font-medium text-navy-800">{site.email}</a>
+                <a href={`mailto:${site.email}`} className="font-medium text-strong">{site.email}</a>
                 {"  ·  "}
-                <a href={site.phoneHref} className="font-medium text-navy-800">{site.phoneDisplay}</a>
+                <a href={site.phoneHref} className="font-medium text-strong">{site.phoneDisplay}</a>
               </p>
             </div>
           </motion.nav>

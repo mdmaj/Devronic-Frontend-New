@@ -50,7 +50,7 @@ export default function ParallaxImage({
   return (
     <div ref={wrapRef} className={className}>
       <div ref={imgRef} className="h-full w-full scale-[1.16] will-change-transform">
-        <Image src={src} alt={alt} fill unoptimized className={imgClassName ?? "object-cover"} sizes="(max-width: 1024px) 100vw, 60vw" />
+        <Image src={src} alt={alt} fill className={imgClassName ?? "object-cover"} sizes="(max-width: 1024px) 100vw, 60vw" />
       </div>
     </div>
   );

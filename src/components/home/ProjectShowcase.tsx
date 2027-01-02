@@ -37,7 +37,7 @@ export default function ProjectShowcase({ project, index }: { project: Project; 
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
             />
           </motion.div>
-          <span aria-hidden className="absolute left-5 top-5 rounded-full bg-white/85 px-4 py-1.5 font-display text-sm font-semibold tracking-widest text-navy-800 backdrop-blur">
+          <span aria-hidden className="absolute left-5 top-5 rounded-full bg-raised/85 px-4 py-1.5 type-meta font-semibold text-strong backdrop-blur">
             {String(index + 1).padStart(2, "0")} / 03
           </span>
           {project.liveUrl && (
@@ -46,7 +46,7 @@ export default function ProjectShowcase({ project, index }: { project: Project; 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View live project: ${project.title} (opens in new tab)`}
-              className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-white text-navy-900 shadow-lg transition-all duration-300 hover:bg-navy-800 hover:text-white"
+              className="absolute bottom-5 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-raised text-strong shadow-lg transition-all duration-300 hover:bg-primary hover:text-on-primary"
             >
               <ArrowUpRight className="h-6 w-6 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
             </a>
@@ -56,17 +56,17 @@ export default function ProjectShowcase({ project, index }: { project: Project; 
 
       {/* Info */}
       <div className={cn("relative", layout.info)}>
-        <p aria-hidden className="pointer-events-none absolute -top-14 font-display text-[7rem] font-bold leading-none text-navy-800/[0.07]">
+        <p aria-hidden className="pointer-events-none absolute -top-14 font-display text-[7rem] font-bold leading-none text-ghost/[0.07]">
           {String(index + 1).padStart(2, "0")}
         </p>
-        <p className="relative text-xs font-semibold uppercase tracking-[0.22em] text-royal-600">Featured project</p>
-        <h3 className="relative mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-navy-900 lg:text-[2.6rem]">
+        <p className="relative type-eyebrow text-accent">Featured project</p>
+        <h3 className="relative mt-3 type-h3 text-strong">
           {project.title}
         </h3>
-        <p className="relative mt-4 max-w-md text-lg leading-relaxed text-ink">{project.description}</p>
+        <p className="relative mt-4 max-w-md type-lead text-ink">{project.description}</p>
         <ul className="relative mt-6 flex flex-wrap gap-2" aria-label={`Technologies used for ${project.title}`}>
           {project.technologies.map((t) => (
-            <li key={t} className="rounded-full border border-navy-100 bg-white px-4 py-1.5 text-sm font-medium text-navy-700 shadow-sm">
+            <li key={t} className="rounded-full border border-line bg-surface px-4 py-1.5 type-small font-medium text-strong shadow-sm">
               {t}
             </li>
           ))}
@@ -76,7 +76,7 @@ export default function ProjectShowcase({ project, index }: { project: Project; 
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-navy-800 px-7 py-3.5 font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-royal-700"
+            className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 type-btn text-on-primary shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
           >
             View live <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
